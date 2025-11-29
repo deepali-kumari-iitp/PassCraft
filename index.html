@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Random Password Generator — Deepali</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (stable CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="app-header">
+      <h1 class="title">Random <span>Password</span> Generator</h1>
+
+      <div class="controls-top">
+        <label class="theme-switch">
+          <input id="themeToggle" type="checkbox" />
+          <span class="switch-line"></span>
+          <span class="switch-label">Dark</span>
+        </label>
+        <button id="exportBtn" class="btn small" title="Download saved passwords as .txt">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+      </div>
+    </header>
+
+    <section class="card generator-card">
+      <div class="display-row">
+        <!-- note: type="text" so copy works easily on mobile; we'll toggle visually -->
+       <input id="passwordBox" class="password-box" type="password" readonly placeholder="Your generated password appears here">
+
+        <div class="display-actions">
+          <button id="copyBtn" class="icon-btn" title="Copy password"><i class="fa-solid fa-copy"></i></button>
+          <button id="toggleShowBtn" class="icon-btn" title="Show / Hide"><i class="fa-solid fa-eye-slash"></i></button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="lengthRange">Length: <span id="lengthValue">12</span></label>
+        <input id="lengthRange" type="range" min="6" max="40" value="12" />
+      </div>
+
+      <div class="options-grid">
+        <label><input id="optUpper" type="checkbox" checked /> Uppercase (A–Z)</label>
+        <label><input id="optLower" type="checkbox" checked /> Lowercase (a–z)</label>
+        <label><input id="optNumbers" type="checkbox" checked /> Numbers (0–9)</label>
+        <label><input id="optSymbols" type="checkbox" checked /> Symbols (!@#...)</label>
+        <label><input id="optAvoidAmbiguous" type="checkbox" /> Avoid ambiguous (0 O l I)</label>
+      </div>
+
+      <div class="more-controls">
+        <label for="multiCount">Generate:</label>
+        <input id="multiCount" type="number" min="1" max="20" value="1" />
+        <button id="generateBtn" type="button" class="btn"><i class="fa-solid fa-bolt"></i> Generate</button>
+        <button id="generateMultiBtn" type="button" class="btn outline"><i class="fa-solid fa-list"></i> Generate Multiple</button>
+      </div>
+
+      <div class="strength-row">
+        <div class="strength-info">
+          <small>Strength</small>
+          <strong id="strengthLabel">—</strong>
+        </div>
+        <div class="strength-bar">
+          <div id="strengthFill" class="strength-fill"></div>
+        </div>
+        <div class="entropy-info">
+          <small>Entropy</small>
+          <strong id="entropyBits">0 bits</strong>
+        </div>
+      </div>
+
+      <div class="error-row" id="errorRow" aria-live="polite"></div>
+    </section>
+
+    <section class="card results-card">
+      <h2>Generated Passwords</h2>
+      <div id="resultsList" class="results-list"></div>
+
+      <div class="history-header">
+        <h3>Saved History</h3>
+        <button id="clearHistoryBtn" class="btn small outline">Clear History</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+    <footer class="app-footer">
+      <small>Made with ❤️ by Deepali — responsive & mobile-friendly</small>
+    </footer>
+  </main>
+
+  <!-- NOTE: use forward slash in path -->
+  <script src="js/main.js"></script>
+</body>
+</html>
